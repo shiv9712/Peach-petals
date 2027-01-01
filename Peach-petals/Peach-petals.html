@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Peach Petals - Ice Cream & Desserts</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Pacifico&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="shortcut icon" href="./asset/peachpetals-logo.png" type="image/x-icon">
+
+  <img src="./asset/peachpetals-logo.png" class="peach-logo" alt="PeachPetals">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #fff7f3;
+            color: #3b2020;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 25px;
+            z-index: 1000;
+            box-shadow: 0 2px 15px #0001;
+        }
+
+        .logo {
+            font-family: "Pacifico", cursive;
+            font-size: 25px;
+            color: #e87575;
+        }
+
+        .logo span {
+            color: #f2a65a;
+        }
+
+        .location {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .peach-logo {
+    width: 120px;
+    height: 120px; *
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+        .hero {
+    margin-top: 65px;
+    min-height: 450px;
+
+    background:
+        linear-gradient(
+            rgba(65, 25, 25, 0.35),
+            rgba(65, 25, 25, 0.35)
+        ),
+        url("./asset/background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+        .delivery-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .delivery-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .swiggy-btn {
+            background: #fc8019;
+        }
+
+        .zomato-btn {
+            background: #e23744;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+        }
+
+        .delivery-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px #0003;
+        }
+
+        @media (max-width: 600px) {
+            .delivery-btn {
+                width: 100%;
+            }
+        }
+
+        .hero h1 {
+            font-family: "Pacifico", cursive;
+            font-size: 58px;
+        }
+
+        .hero h1 span {
+            color: #ffd0bd;
+        }
+
+        .hero p {
+            margin: 12px 0 22px;
+            font-size: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 5px;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-peach {
+            background: #f5a17c;
+            color: white;
+        }
+
+        .btn-green {
+            background: #25d366;
+            color: white;
+        }
+
+        .section {
+            padding: 50px 20px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            color: #632f2f;
+            font-size: 30px;
+        }
+
+        .section-title p {
+            color: #888;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        .search {
+            max-width: 500px;
+            margin: 0 auto 35px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #f5c4b0;
+            border-radius: 30px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(210px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px #7d454515;
+            text-align: center;
+            padding-bottom: 18px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px #7d454525;
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 12px;
+        }
+
+        .card h3 {
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            color: #e87575;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 8px;
+        }
+
+        .add {
+            background: #f5a17c;
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .add:hover {
+            background: #e87575;
+        }
+
+        .category {
+            margin-top: 55px;
+        }
+
+        .category:first-of-type {
+            margin-top: 0;
+        }
+
+        .category-heading {
+            background: #f8b6a0;
+            color: white;
+            text-align: center;
+            padding: 13px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        .about {
+            background: white;
+            max-width: none;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .find {
+            text-align: center;
+        }
+
+        .find p {
+            color: #666;
+            margin: 7px;
+        }
+
+        .product-image{
+    height:220px;
+    background:#181818;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.product-card:hover .product-image img{
+    transform:scale(1.06);
+}
+
+        .cart-button {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #632f2f;
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px #0004;
+            z-index: 999;
+            font-size: 15px;
+        }
+
+        .cart-button span {
+            background: #f5a17c;
+            padding: 3px 9px;
+            border-radius: 12px;
+            margin-left: 5px;
+        }
+
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            right: -430px;
+            width: 400px;
+            max-width: 100%;
+            height: 100vh;
+            background: white;
+            z-index: 3000;
+            padding: 25px;
+            box-shadow: -5px 0 25px #0003;
+            transition: 0.3s;
+            overflow-y: auto;
+        }
+
+        .cart-panel.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .cart-header h2 {
+            color: #632f2f;
+        }
+
+        .close {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 50%;
+            background: #f5a17c;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+        }
+
+        .cart-item-price {
+            color: #e87575;
+            margin-top: 5px;
+        }
+
+        .remove {
+            background: #e87575;
+            color: white;
+            border: none;
+            padding: 5px 9px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .quantity button {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 50%;
+            background: #f5a17c;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 2px solid #f5c4b0;
+        }
+
+        .checkout-options {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkout {
+            width: 100%;
+            padding: 14px;
+            background: #25d366;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            color: #888;
+            padding: 40px 10px;
+        }
+
+        .falooda-heading {
+            background: #f8b6a0;
+            color: white;
+            text-align: center;
+            padding: 13px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #3b2020;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 25px;
+            display: none;
+            z-index: 4000;
+        }
+
+        footer {
+            background: #3b2020;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer b {
+            color: #f5a17c;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 12px 15px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .location {
+                font-size: 9px;
+            }
+
+            .hero {
+                min-height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .menu {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .card img {
+                height: 120px;
+            }
+
+            .card h3 {
+                font-size: 14px;
+            }
+
+            .card p {
+                font-size: 10px;
+            }
+
+            .price {
+                font-size: 15px;
+            }
+
+            .add {
+                padding: 7px 10px;
+                font-size: 11px;
+            }
+
+            .cart-panel {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            Peach<span>Petals</span>
+        </div>
+
+        <div class="location">
+            Ice Cream & Desserts
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>
+                Peach<span>Petals</span>
+            </h1>
+
+            <p>
+                Ice Cream • Milkshake • Thickshake • Brownie • Falooda
+            </p>
+
+            <a href="#menu" class="btn btn-peach">
+                Explore Menu 🍦
+            </a>
+
+            <button class="btn btn-green" onclick="openCart()">
+                View Cart 🛒
+            </button>
+        </div>
+    </section>
+
+    <section class="section" id="menu">
+
+        <div class="section-title">
+            <h2>🍨 Our Menu</h2>
+            <p>Choose your favourite dessert</p>
+        </div>
+
+        <div class="search">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search flavour..."
+                oninput="searchMenu()"
+            >
+        </div>
+
+        <!-- ICE CREAM -->
+
+        <div class="category">
+
+            <div class="category-heading">
+                🍦 Ice Cream
+            </div>
+
+            <div class="menu">
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/vanila.jpg"
+                        alt="Vanilla"
+                    >
+
+                    <div class="card-content">
+                        <h3>Vanilla</h3>
+                        <p>Classic creamy vanilla</p>
+                        <div class="price">₹45</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Vanilla Ice Cream', 45)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/strawberry.jpg"
+                        alt="Strawberry"
+                    >
+
+                    <div class="card-content">
+                        <h3>Strawberry</h3>
+                        <p>Sweet strawberry flavour</p>
+                        <div class="price">₹50</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Strawberry Ice Cream', 50)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/kaju.jpg"
+                        alt="Kaju Draksh"
+                    >
+
+                    <div class="card-content">
+                        <h3>Kaju Draksh</h3>
+                        <p>Cashew and raisin delight</p>
+                        <div class="price">₹55</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Kaju Draksh Ice Cream', 55)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/butter.jpg"
+                        alt="Butterscotch"
+                    >
+
+                    <div class="card-content">
+                        <h3>Butterscotch</h3>
+                        <p>Crunchy caramel flavour</p>
+                        <div class="price">₹55</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Butterscotch Ice Cream', 55)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/american.jpg"
+                        alt="American DryFruit"
+                    >
+
+                    <div class="card-content">
+                        <h3>American DryFruit</h3>
+                        <p>Rich dry fruit flavour</p>
+                        <div class="price">₹60</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('American DryFruit Ice Cream', 60)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/caramel.jpg"
+                        alt="Almond Caramel"
+                    >
+
+                    <div class="card-content">
+                        <h3>Almond Caramel</h3>
+                        <p>Almond with caramel</p>
+                        <div class="price">₹60</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Almond Caramel Ice Cream', 60)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/mava.jpg"
+                        alt="Mava Badam"
+                    >
+
+                    <div class="card-content">
+                        <h3>Mava Badam</h3>
+                        <p>Creamy almond flavour</p>
+                        <div class="price">₹65</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Mava Badam Ice Cream', 65)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/brownie.jpg"
+                        alt="Choco Brownie"
+                    >
+
+                    <div class="card-content">
+                        <h3>Choco Brownie</h3>
+                        <p>Chocolate brownie flavour</p>
+                        <div class="price">₹65</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Choco Brownie Ice Cream', 65)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/coffee.jpg"
+                        alt="Coffee"
+                    >
+
+                    <div class="card-content">
+                        <h3>Coffee</h3>
+                        <p>Rich coffee flavour</p>
+                        <div class="price">₹65</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Coffee Ice Cream', 65)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/kaju.jpg"
+                        alt="Kaju Anjeer"
+                    >
+
+                    <div class="card-content">
+                        <h3>Kaju Anjeer</h3>
+                        <p>Cashew and fig flavour</p>
+                        <div class="price">₹70</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Kaju Anjeer Ice Cream', 70)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/red.jpg"
+                        alt="Red Velvet"
+                    >
+
+                    <div class="card-content">
+                        <h3>Red Velvet</h3>
+                        <p>Soft red velvet flavour</p>
+                        <div class="price">₹70</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Red Velvet Ice Cream', 70)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/rose.jpg"
+                        alt="Rose Petals"
+                    >
+
+                    <div class="card-content">
+                        <h3>Rose Petals</h3>
+                        <p>Floral rose flavour</p>
+                        <div class="price">₹70</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Rose Petals Ice Cream', 70)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/biscoff.jpg"
+                        alt="Lotus Biscoff"
+                    >
+
+                    <div class="card-content">
+                        <h3>Lotus Biscoff</h3>
+                        <p>Caramel biscuit flavour</p>
+                        <div class="price">₹80</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Lotus Biscoff Ice Cream', 80)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MILKSHAKES -->
+
+        <div class="category">
+
+            <div class="category-heading">
+                🥤 Milkshakes
+            </div>
+
+            <div class="menu">
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/vanillamilkshake.jpg"
+                        alt="Vanilla Milkshake"
+                    >
+
+                    <div class="card-content">
+                        <h3>Vanilla Milkshake</h3>
+                        <p>Classic creamy shake</p>
+                        <div class="price">₹120</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Vanilla Milkshake', 120)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/cocomilkshake.jpg"
+                        alt="Chocolate Milkshake"
+                    >
+
+                    <div class="card-content">
+                        <h3>Chocolate Milkshake</h3>
+                        <p>Rich chocolate shake</p>
+                        <div class="price">₹130</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Chocolate Milkshake', 130)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/strawmilk.jpg"
+                        alt="Strawberry Milkshake"
+                    >
+
+                    <div class="card-content">
+                        <h3>Strawberry Milkshake</h3>
+                        <p>Fresh strawberry shake</p>
+                        <div class="price">₹130</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Strawberry Milkshake', 130)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/mangomilk.jpg"
+                        alt="Mango Milkshake"
+                    >
+
+                    <div class="card-content">
+                        <h3>Mango Milkshake</h3>
+                        <p>Refreshing mango shake</p>
+                        <div class="price">₹130</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Mango Milkshake', 130)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- THICKSHAKES -->
+
+        <div class="category">
+
+            <div class="category-heading">
+                🧋 Thickshakes
+            </div>
+
+            <div class="menu">
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/oreothick.jpg"
+                        alt="Oreo Thickshake"
+                    >
+
+                    <div class="card-content">
+                        <h3>Oreo</h3>
+                        <p>Oreo loaded thickshake</p>
+                        <div class="price">₹160</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Oreo Thickshake', 160)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/gems.jpg"
+                        alt="Colorful Gems"
+                    >
+
+                    <div class="card-content">
+                        <h3>Colorful Gems</h3>
+                        <p>Fun chocolate gems shake</p>
+                        <div class="price">₹160</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Colorful Gems Thickshake', 160)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/dairy.jpg"
+                        alt="Dairy Milk"
+                    >
+
+                    <div class="card-content">
+                        <h3>Dairy Milk</h3>
+                        <p>Chocolate loaded shake</p>
+                        <div class="price">₹170</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Dairy Milk Thickshake', 170)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/nutella.jpg"
+                        alt="Nutella"
+                    >
+
+                    <div class="card-content">
+                        <h3>Nutella</h3>
+                        <p>Premium hazelnut shake</p>
+                        <div class="price">₹180</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Nutella Thickshake', 180)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/ferrero.jpg"
+                        alt="Ferrero Rocher"
+                    >
+
+                    <div class="card-content">
+                        <h3>Ferrero Rocher</h3>
+                        <p>Premium chocolate shake</p>
+                        <div class="price">₹180</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Ferrero Rocher Thickshake', 180)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/kitnutella.jpg"
+                        alt="Kitkat Nutella Brownie"
+                    >
+
+                    <div class="card-content">
+                        <h3>Kitkat Nutella Brownie</h3>
+                        <p>Kitkat, Nutella and brownie</p>
+                        <div class="price">₹200</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Kitkat Nutella Brownie Thickshake', 200)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/ferrero.jpg"
+                        alt="Ferrero Brownie Fudge"
+                    >
+
+                    <div class="card-content">
+                        <h3>Ferrero Brownie Fudge</h3>
+                        <p>Chocolate brownie fudge shake</p>
+                        <div class="price">₹200</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Ferrero Brownie Fudge Thickshake', 200)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SIZZLING BROWNIE -->
+
+        <div class="category">
+
+            <div class="category-heading">
+                🔥 Sizzling Brownie
+            </div>
+
+            <div class="menu">
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/vanillasizling.jpg"
+                        alt="Vanilla Sizzling Brownie"
+                    >
+
+                    <div class="card-content">
+                        <h3>Vanilla Sizzling Brownie</h3>
+                        <p>Warm brownie with vanilla</p>
+                        <div class="price">₹170</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Vanilla Sizzling Brownie', 170)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/Red Velvet Sizzling Brownie.jpg"
+                        alt="Red Velvet Sizzling Brownie"
+                    >
+
+                    <div class="card-content">
+                        <h3>Red Velvet Sizzling Brownie</h3>
+                        <p>Warm red velvet brownie</p>
+                        <div class="price">₹180</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Red Velvet Sizzling Brownie', 180)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/Almond Sizzling Brownie.jpg"
+                        alt="Almond Sizzling Brownie"
+                    >
+
+                    <div class="card-content">
+                        <h3>Almond Sizzling Brownie</h3>
+                        <p>Brownie with crunchy almonds</p>
+                        <div class="price">₹200</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Almond Sizzling Brownie', 200)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- HOT BROWNIE -->
+
+        <div class="category">
+
+            <div class="category-heading">
+                🍫 Hot Brownie
+            </div>
+
+            <div class="menu">
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/Chocolate Hot Brownie.jpg"
+                        alt="Chocolate Hot Brownie"
+                    >
+
+                    <div class="card-content">
+                        <h3>Chocolate Hot Brownie</h3>
+                        <p>Warm chocolate brownie</p>
+                        <div class="price">₹100</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Chocolate Hot Brownie', 100)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/Red Velvet Hot Brownie.jpg"
+                        alt="Red Velvet Hot Brownie"
+                    >
+
+                    <div class="card-content">
+                        <h3>Red Velvet Hot Brownie</h3>
+                        <p>Warm red velvet brownie</p>
+                        <div class="price">₹110</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Red Velvet Hot Brownie', 110)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/nutella.jpg"
+                        alt="Nutella Hot Brownie"
+                    >
+
+                    <div class="card-content">
+                        <h3>Nutella Hot Brownie</h3>
+                        <p>Brownie with Nutella</p>
+                        <div class="price">₹120</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Nutella Hot Brownie', 120)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- FALOODA -->
+
+        <div class="category">
+
+            <div class="falooda-heading">
+                🥭 Falooda
+            </div>
+
+            <div class="menu">
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/Kaju Gulabo.jpg"
+                        alt="Kaju Gulabo"
+                    >
+
+                    <div class="card-content">
+                        <h3>Kaju Gulabo</h3>
+                        <p>Rich rose and cashew falooda</p>
+                        <div class="price">₹160</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Kaju Gulabo Falooda', 160)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card menu-item">
+                    <img
+                        src="./asset/rajbhog.jpg"
+                        alt="Kesar Rajbhog"
+                    >
+
+                    <div class="card-content">
+                        <h3>Kesar Rajbhog</h3>
+                        <p>Saffron and royal flavours</p>
+                        <div class="price">₹180</div>
+
+                        <button
+                            class="add"
+                            onclick="addItem('Kesar Rajbhog Falooda', 180)"
+                        >
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <section class="section about">
+
+        <div class="section-title">
+            <h2>🌸 About PeachPetals</h2>
+        </div>
+
+        <p>
+            Welcome to PeachPetals — a sweet destination for
+            delicious ice creams, milkshakes, thickshakes,
+            brownies and faloodas. Enjoy your favourite
+            flavours with every sweet moment.
+        </p>
+
+    </section>
+
+    <section class="section find">
+
+        <div class="section-title">
+            <h2>📍 Find Us</h2>
+        </div>
+
+        <p>
+            PeachPetals Ice Cream & Desserts
+        </p>
+
+        <p>
+            Bhavnagar, Gujarat
+        </p>
+
+        <a
+            class="btn btn-peach"
+            href="https://maps.google.com/?q=PeachPetals+Bhavnagar"
+            target="_blank"
+        >
+            Open Google Maps
+        </a>
+
+    </section>
+
+    <button class="cart-button" onclick="openCart()">
+        🛒 Cart
+        <span id="cartCount">0</span>
+    </button>
+
+    <div id="toast"></div>
+
+    <div class="cart-panel" id="cartPanel">
+
+        <div class="cart-header">
+
+            <h2>
+                🛒 Your Cart
+            </h2>
+
+            <button
+                class="close"
+                onclick="closeCart()"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            <span>Total</span>
+            <span id="cartTotal">₹0</span>
+        </div>
+
+        <div class="checkout-options">
+
+            <button
+                class="checkout"
+                onclick="orderWhatsApp()"
+            >
+                Order on WhatsApp 📱
+            </button>
+
+            <a
+                class="delivery-btn swiggy-btn"
+                href="https://www.swiggy.com/search?query=PeachPetals+Bhavnagar"
+                target="_blank"
+            >
+                🛵 Order on Swiggy
+            </a>
+
+            <a
+                class="delivery-btn zomato-btn"
+                href="https://www.zomato.com/bhavnagar/peach-petals-bhavnagar-locality/order"
+                target="_blank"
+            >
+                🍽️ Order on Zomato
+            </a>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        <p>
+            © 2026
+            <b>PeachPetals</b>
+            <br> •Ice Cream & Desserts</br>
+            <br>Whatsapp no: 917990388466</br>
+            <br>Search at WhatsApp when ordering<br>
+
+        </p>
+
+    </footer>
+
+    <script>
+
+        let cart = [];
+
+        function addItem(name, price) {
+
+            let existingItem = cart.find(
+                item => item.name === name
+            );
+
+            if (existingItem) {
+
+                existingItem.quantity++;
+
+            } else {
+
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+
+            }
+
+            updateCart();
+
+            showToast(name + " added! 🍦");
+        }
+
+        function increaseQuantity(index) {
+
+            cart[index].quantity++;
+
+            updateCart();
+        }
+
+        function decreaseQuantity(index) {
+
+            if (cart[index].quantity > 1) {
+
+                cart[index].quantity--;
+
+            } else {
+
+                cart.splice(index, 1);
+            }
+
+            updateCart();
+        }
+
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            updateCart();
+
+            showToast("Item removed");
+        }
+
+        function updateCart() {
+
+            let cartItems =
+                document.getElementById("cartItems");
+
+            let cartCount =
+                document.getElementById("cartCount");
+
+            let cartTotal =
+                document.getElementById("cartTotal");
+
+            let total = 0;
+
+            let count = 0;
+
+            cartItems.innerHTML = "";
+
+            if (cart.length === 0) {
+
+                cartItems.innerHTML =
+                    '<div class="empty">Your cart is empty 🍦</div>';
+
+            }
+
+            cart.forEach(function(item, index) {
+
+                let itemTotal =
+                    item.price * item.quantity;
+
+                total += itemTotal;
+
+                count += item.quantity;
+
+                cartItems.innerHTML += `
+
+                    <div class="cart-item">
+
+                        <div class="cart-item-top">
+
+                            <div>
+
+                                <div class="cart-item-name">
+                                    ${item.name}
+                                </div>
+
+                                <div class="cart-item-price">
+                                    ₹${itemTotal}
+                                </div>
+
+                            </div>
+
+                            <button
+                                class="remove"
+                                onclick="removeItem(${index})"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+                        <div class="quantity">
+
+                            <button
+                                onclick="decreaseQuantity(${index})"
+                            >
+                                −
+                            </button>
+
+                            <span>
+                                ${item.quantity}
+                            </span>
+
+                            <button
+                                onclick="increaseQuantity(${index})"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+            });
+
+            cartCount.innerText = count;
+
+            cartTotal.innerText = "₹" + total;
+        }
+
+        function openCart() {
+
+            document
+                .getElementById("cartPanel")
+                .classList
+                .add("active");
+
+            updateCart();
+        }
+
+        function closeCart() {
+
+            document
+                .getElementById("cartPanel")
+                .classList
+                .remove("active");
+        }
+
+        function showToast(message) {
+
+            let toast =
+                document.getElementById("toast");
+
+            toast.innerText = message;
+
+            toast.style.display = "block";
+
+            setTimeout(function() {
+
+                toast.style.display = "none";
+
+            }, 2000);
+        }
+
+        function orderWhatsApp() {
+
+            if (cart.length === 0) {
+
+                showToast("Cart is empty! 🍦");
+
+                return;
+            }
+
+            let message =
+                "Hello PeachPetals! 🍦%0A%0A" +
+                "I want to order:%0A%0A";
+
+            let total = 0;
+
+            cart.forEach(function(item, index) {
+
+                let itemTotal =
+                    item.price * item.quantity;
+
+                total += itemTotal;
+
+                message +=
+                    (index + 1) +
+                    ". " +
+                    item.name +
+                    " x " +
+                    item.quantity +
+                    " = ₹" +
+                    itemTotal +
+                    "%0A";
+            });
+
+            message +=
+                "%0A--------------------%0A" +
+                "Total: ₹" +
+                total +
+                "%0A%0A" +
+                "Thank you!";
+
+           window.open("https://wa.me/917990388466?text=" + message, "_blank");
+        }
+
+        function searchMenu() {
+
+            let search =
+                document
+                    .getElementById("searchInput")
+                    .value
+                    .toLowerCase();
+
+            let items =
+                document.querySelectorAll(".menu-item");
+
+            items.forEach(function(item) {
+
+                let name =
+                    item
+                        .querySelector("h3")
+                        .innerText
+                        .toLowerCase();
+
+                if (name.includes(search)) {
+
+                    item.style.display = "";
+
+                } else {
+
+                    item.style.display = "none";
+
+                }
+
+            });
+        }
+
+        updateCart();
+        
+
+    </script>
+
+</body>
+
+</html>
